@@ -1,0 +1,573 @@
+﻿@page "/profesionales"
+
+@rendermode InteractiveServer
+@using System.ComponentModel.DataAnnotations
+@using Psicologia.Web.Services
+@inject IProfesionalesService ProfesionalesSvc
+
+<!-- Header -->
+<div class="pro-head">
+    <div>
+        <h2>Profesionales</h2>
+        <p class="text-muted m-0">Gestiona terapeutas/psicólogos, sus datos públicos y estado.</p>
+    </div>
+    <div class="actions">
+        <button class="btn btn-primary" @onclick="NewProfesional">
+            <span class="bi bi-plus-lg"></span> Nuevo profesional
+        </button>
+    </div>
+</div>
+
+<!-- Filtros -->
+<div class="card pro-card mt-3">
+    <div class="card-body">
+        <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text"><span class="bi bi-search"></span></span>
+                    <input class="form-control" placeholder="Buscar por nombre, especialidad o registro…" @bind="q" @bind:event="oninput" />
+                </div>
+            </div>
+            <div class="col-6 col-md-2">
+                <select class="form-select" @bind="estadoFilter">
+                    <option value="-1">Todos los estados</option>
+                    <option value="0">Activo</option>
+                    <option value="1">Inactivo</option>
+                    <option value="2">Otros</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <select class="form-select" @bind="pageSize">
+                    <option>10</option>
+                    <option>20</option>
+                    <option>50</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-2 text-end">
+                <button class="btn btn-outline-secondary me-2" title="Refrescar" @onclick="Load"> <span class="bi bi-arrow-clockwise"></span> </button>
+                <button class="btn btn-outline-dark" title="Limpiar filtros" @onclick="ClearFilters"> <span class="bi bi-x-circle"></span> </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla -->
+<div class="card pro-card mt-3">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th style="width:56px"></th>
+                    <th>Nombre público</th>
+                    <th>Especialidad</th>
+                    <th class="d-none d-md-table-cell">Registro</th>
+                    <th class="d-none d-lg-table-cell">Bio</th>
+                    <th class="text-center" style="width:120px">Estado</th>
+                    <th class="text-end" style="width:160px"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (loading)
+                {
+                    <tr>
+                        <td colspan="7" class="p-4">
+                            <div class="skeleton-line w-25"></div>
+                            <div class="skeleton-line w-50 mt-2"></div>
+                            <div class="skeleton-line w-75 mt-2"></div>
+                        </td>
+                    </tr>
+                }
+                else if (items.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted p-4">
+                            <span class="bi bi-inboxes"></span> No hay profesionales con los filtros actuales.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var p in PagedItems)
+                    {
+                        <tr class="row-hover">
+                            <td>
+                                <img src="@(!string.IsNullOrWhiteSpace(p.FotoUrl) ? p.FotoUrl : "_content/placeholder-avatar.png")"
+                                     class="avatar" onerror="this.src='_content/placeholder-avatar.png'">
+                            </td>
+                            <td>
+                                <div class="fw-semibold">@p.NombrePublico</div>
+                                <div class="text-muted small">IdUsuario: @p.IdUsuario</div>
+                            </td>
+                            <td>@p.Especialidad</td>
+                            <td class="d-none d-md-table-cell">@p.RegistroProfesional</td>
+                            <td class="d-none d-lg-table-cell text-truncate" style="max-width: 320px;">@p.Bio</td>
+                            <td class="text-center">
+                                @if (p.Estado == 0)
+                                {
+                                    <span class="badge bg-success">Activo</span>
+                                }
+                                else if (p.Estado == 1)
+                                {
+
+                                    <span class="badge bg-secondary">Inactivo</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge bg-dark">Otros</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-primary me-1" title="Editar" @onclick="() => EditProfesional(p)">
+                                    <span class="bi bi-pencil"></span>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" title="Eliminar" @onclick="() => AskDelete(p)">
+                                    <span class="bi bi-trash"></span>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación -->
+    @if (items.Count > 0)
+    {
+        <div class="card-footer d-flex justify-content-between align-items-center">
+            <div class="text-muted small">
+                Mostrando @StartIndex - @EndIndex de @FilteredCount
+            </div>
+            <nav>
+                <ul class="pagination m-0">
+                    <li class="page-item @(page == 1 ? "disabled" : "")">
+                        <a class="page-link" href="#" @onclick="PrevPage">«</a>
+                    </li>
+                    @for (int i = 1; i <= TotalPages; i++)
+                    {
+                        <li class="page-item @(i == page ? "active" : "")">
+                            <a class="page-link" href="#" @onclick="(() => GoPage(i))">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(page == TotalPages ? "disabled" : "")">
+                        <a class="page-link" href="#" @onclick="NextPage">»</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    }
+</div>
+
+<!-- Modal Create/Edit -->
+@if (showModal)
+{
+    <div class="modal-mask" @onclick="CloseModal"></div>
+    <div class="modal pro-modal">
+        <div class="modal-header">
+            <h5 class="modal-title">@((editing?.Id ?? 0) == 0 ? "Nuevo profesional" : "Editar profesional")</h5>
+            <button type="button" class="btn-close" @onclick="CloseModal"></button>
+        </div>
+        <EditForm Model="form" OnValidSubmit="Save">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-12 col-md-8">
+                        <label class="form-label">Nombre público</label>
+                        <InputText class="form-control" @bind-Value="form.NombrePublico" />
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <label class="form-label">Id Usuario</label>
+                        <InputNumber class="form-control" @bind-Value="form.IdUsuario" />
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Especialidad</label>
+                        <InputText class="form-control" @bind-Value="form.Especialidad" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">Registro Profesional</label>
+                        <InputText class="form-control" @bind-Value="form.RegistroProfesional" />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Bio</label>
+                        <InputTextArea class="form-control" rows="3" @bind-Value="form.Bio" />
+                    </div>
+
+                    <div class="col-9">
+                        <label class="form-label">Foto (URL)</label>
+                        <InputText class="form-control" @bind-Value="form.FotoUrl" />
+                    </div>
+                    <div class="col-3 text-center">
+                        <label class="form-label d-block">Vista previa</label>
+                        <img class="avatar-lg" src="@(!string.IsNullOrWhiteSpace(form.FotoUrl) ? form.FotoUrl : "_content/placeholder-avatar.png")"
+                             onerror="this.src='_content/placeholder-avatar.png'">
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Estado</label>
+                        <InputSelect class="form-select" @bind-Value="form.Estado">
+                            <option value="0">Activo</option>
+                            <option value="1">Inactivo</option>
+                            <option value="2">Otros</option>
+                        </InputSelect>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-light" type="button" @onclick="CloseModal">Cancelar</button>
+                <button class="btn btn-primary" type="submit" disabled="@saving">
+                    @if (saving)
+                    {
+                        <span class="spinner-border spinner-border-sm me-1"></span>
+                    }
+                    Guardar
+                </button>
+            </div>
+        </EditForm>
+    </div>
+}
+
+<!-- Modal Confirm Delete -->
+@if (confirmDelete is not null)
+{
+    <div class="modal-mask"></div>
+    <div class="modal pro-modal">
+        <div class="modal-header">
+            <h5 class="modal-title">Eliminar profesional</h5>
+            <button type="button" class="btn-close" @onclick="() => confirmDelete = null"></button>
+        </div>
+        <div class="modal-body">
+            ¿Seguro que deseas eliminar a <b>@confirmDelete!.NombrePublico</b>? Esta acción no se puede deshacer.
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-light" @onclick="() => confirmDelete = null">Cancelar</button>
+            <button class="btn btn-danger" @onclick="DeleteProfesional">Eliminar</button>
+        </div>
+    </div>
+}
+
+<!-- Toast -->
+@if (!string.IsNullOrEmpty(toastMsg))
+{
+    <div class="toastx @toastClass" @onclick="() => toastMsg = null">
+        <span class="me-2 bi @(toastClass.Contains("success") ? "bi-check-circle" : "bi-exclamation-triangle")"></span>
+        @toastMsg
+    </div>
+}
+
+@code
+{
+
+    // -------------------- VM / DTO --------------------
+    public class ProfesionalVM
+    {
+        public int Id { get; set; }
+        [Required, StringLength(120)] public string NombrePublico { get; set; } = "";
+        [Required, Range(1, int.MaxValue)] public int IdUsuario { get; set; }
+        [Required, StringLength(120)] public string Especialidad { get; set; } = "";
+        [StringLength(80)] public string? RegistroProfesional { get; set; }
+        [StringLength(1000)] public string? Bio { get; set; }
+        [Url] public string? FotoUrl { get; set; }
+        public int Estado { get; set; } = 0;
+    }
+
+    // -------------------- State --------------------
+    bool loading = true;
+    bool saving = false;
+    string? q;
+    int estadoFilter = -1;
+    int page = 1;
+    int pageSize = 10;
+
+    List<ProfesionalVM> items = new();
+    ProfesionalVM? editing;
+    ProfesionalVM form = new();
+    bool showModal = false;
+    ProfesionalVM? confirmDelete;
+
+    string? toastMsg;
+    string toastClass = "success";
+
+    IEnumerable<ProfesionalVM> Filtered =>
+        items.Where(p => (string.IsNullOrWhiteSpace(q) ||
+                          (p.NombrePublico?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                          (p.Especialidad?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false) ||
+                          (p.RegistroProfesional?.Contains(q, StringComparison.OrdinalIgnoreCase) ?? false))
+                         && (estadoFilter < 0 || p.Estado == estadoFilter));
+
+    int FilteredCount => Filtered.Count();
+    int StartIndex => FilteredCount == 0 ? 0 : ((page - 1) * pageSize) + 1;
+    int EndIndex => Math.Min(page * pageSize, FilteredCount);
+
+    // y usa FilteredCount donde tengas Count():
+    int TotalPages => Math.Max(1, (int)Math.Ceiling(FilteredCount / (double)pageSize));
+    IEnumerable<ProfesionalVM> PagedItems => Filtered.Skip((page - 1) * pageSize).Take(pageSize);
+
+
+    // -------------------- Lifecycle --------------------
+    protected override async Task OnInitializedAsync() => await Load();
+
+    // -------------------- Actions --------------------
+    async Task Load()
+    {
+        try
+        {
+            loading = true;
+            StateHasChanged();
+
+            // Service returns IEnumerable<object>, convert to VM safely
+            var raw = await ProfesionalesSvc.GetAll(q, 1, 500); // cargamos muchos y paginamos client-side
+            items = raw?.Select(MapToVM).Where(x => x is not null)!.ToList() ?? new();
+            page = 1;
+        }
+        catch (Exception ex)
+        {
+            Toast("No se pudo cargar profesionales: " + ex.Message, false);
+        }
+        finally
+        {
+            loading = false;
+            StateHasChanged();
+        }
+    }
+
+    ProfesionalVM MapToVM(object o)
+    {
+        // Reflection-safe mapping (la API es case-insensitive)
+        T Get<T>(string name, T def = default!)
+        {
+            var pi = o.GetType().GetProperty(name);
+            if (pi is null) return def;
+            var val = pi.GetValue(o);
+            if (val is null) return def;
+            try { return (T)Convert.ChangeType(val, typeof(T)); } catch { return def; }
+        }
+
+        return new ProfesionalVM
+        {
+            Id = Get<int>("Id"),
+            NombrePublico = Get<string>("NombrePublico", ""),
+            IdUsuario = Get<int>("IdUsuario", 0),
+            Especialidad = Get<string>("Especialidad", ""),
+            RegistroProfesional = Get<string>("RegistroProfesional", null!),
+            Bio = Get<string>("Bio", null!),
+            FotoUrl = Get<string>("FotoUrl", null!),
+            Estado = Get<int>("Estado", 0)
+        };
+    }
+
+    void ClearFilters()
+    {
+        q = string.Empty;
+        estadoFilter = -1;
+        page = 1;
+    }
+
+    void NewProfesional()
+    {
+        editing = null;
+        form = new ProfesionalVM();
+        showModal = true;
+    }
+
+    void EditProfesional(ProfesionalVM p)
+    {
+        editing = p;
+        form = new ProfesionalVM
+        {
+            Id = p.Id,
+            NombrePublico = p.NombrePublico,
+            IdUsuario = p.IdUsuario,
+            Especialidad = p.Especialidad,
+            RegistroProfesional = p.RegistroProfesional,
+            Bio = p.Bio,
+            FotoUrl = p.FotoUrl,
+            Estado = p.Estado
+        };
+        showModal = true;
+    }
+
+    async Task Save()
+    {
+        try
+        {
+            saving = true;
+            if (form.Id == 0)
+            {
+                var r = await ProfesionalesSvc.Create(form);
+                if (r?.Error == true) throw new Exception(r.Mensaje ?? "Error al crear");
+                Toast("Profesional creado.", true);
+            }
+            else
+            {
+                var r = await ProfesionalesSvc.Update(form.Id, form);
+                if (r?.Error == true) throw new Exception(r.Mensaje ?? "Error al actualizar");
+                Toast("Cambios guardados.", true);
+            }
+
+            await Load();
+            showModal = false;
+        }
+        catch (Exception ex)
+        {
+            Toast(ex.Message, false);
+        }
+        finally
+        {
+            saving = false;
+        }
+    }
+
+    void AskDelete(ProfesionalVM p) => confirmDelete = p;
+
+    async Task DeleteProfesional()
+    {
+        if (confirmDelete is null) return;
+        try
+        {
+            var r = await ProfesionalesSvc.Delete(confirmDelete.Id);
+            if (r?.Error == true) throw new Exception(r.Mensaje ?? "No se pudo eliminar");
+            Toast("Profesional eliminado.", true);
+            items.RemoveAll(x => x.Id == confirmDelete.Id);
+            confirmDelete = null;
+        }
+        catch (Exception ex)
+        {
+            Toast(ex.Message, false);
+        }
+    }
+
+    void CloseModal() => showModal = false;
+
+    void GoPage(int i) { page = i; }
+    void PrevPage() { if (page > 1) page--; }
+    void NextPage() { if (page < TotalPages) page++; }
+
+    void Toast(string msg, bool ok)
+    {
+        toastMsg = msg;
+        toastClass = ok ? "success" : "danger";
+        _ = Task.Delay(3500).ContinueWith(_ => { toastMsg = null; InvokeAsync(StateHasChanged); });
+    }
+}
+
+<style>
+    /* Header */
+    .pro-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem
+    }
+
+        .pro-head h2 {
+            font-weight: 700;
+            margin: 0
+        }
+
+    /* Cards */
+    .pro-card {
+        border: 1px solid #e9ecef;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,.04)
+    }
+
+    /* Avatar */
+    .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid #eee
+    }
+
+    .avatar-lg {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid #eee
+    }
+
+    /* Row hover */
+    .row-hover:hover {
+        background: #fafbfc
+    }
+
+    /* Skeleton */
+    .skeleton-line {
+        height: 14px;
+        background: linear-gradient(90deg,#f0f0f0,#f8f8f8,#f0f0f0);
+        border-radius: 8px;
+        animation: sheen 1.2s infinite
+    }
+    @@keyframes sheen {
+        0%
+
+    {
+        background-position: -200px 0
+    }
+
+    100% {
+        background-position: 200px 0
+    }
+
+    }
+
+    /* Modal */
+    .modal-mask {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.35);
+        backdrop-filter: blur(2px);
+        z-index: 1050
+    }
+
+    .pro-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        width: min(860px,95vw);
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0,0,0,.2);
+        z-index: 1060
+    }
+
+        .pro-modal .modal-header {
+            border-bottom: 1px solid #f1f1f1
+        }
+
+        .pro-modal .modal-footer {
+            border-top: 1px solid #f1f1f1
+        }
+
+    /* Toast */
+    .toastx {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        box-shadow: 0 6px 24px rgba(0,0,0,.15);
+        cursor: pointer;
+        z-index: 1080
+    }
+
+        .toastx.success {
+            background: #22c55e
+        }
+
+        .toastx.danger {
+            background: #ef4444
+        }
+</style>

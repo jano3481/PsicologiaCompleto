@@ -1,0 +1,28 @@
+﻿@inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Components.Authorization
+@using Psicologia.Web.Security
+@inject AuthenticationStateProvider AuthState
+@inject NavigationManager Nav
+
+<AuthorizeView>
+    <Authorized>
+        <span class="me-2">Hola, @context.User.Identity?.Name</span>
+        <button class="btn btn-sm btn-outline-secondary" @onclick="Logout">Cerrar sesión</button>
+    </Authorized>
+    <NotAuthorized>
+        <a href="/login" class="btn btn-sm btn-primary">Ingresar</a>
+    </NotAuthorized>
+</AuthorizeView>
+
+@Body
+
+@code {
+    private async Task Logout()
+    {
+        if (AuthState is JwtAuthStateProvider p)
+        {
+            await p.SignOutAsync();
+        }
+        Nav.NavigateTo("/login"); // 👈 sin forceLoad
+    }
+}

@@ -1,0 +1,286 @@
+﻿@page "/login"
+@rendermode InteractiveServer
+
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Authorization
+@using Psicologia.Web.Security
+@using Psicologia.Web.Services
+@using Psicologia.DTOs
+@inject AuthService Auth
+@inject NavigationManager Nav
+@inject AuthenticationStateProvider AuthState
+
+<PageTitle>Iniciar sesión</PageTitle>
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-gradient-psico px-3">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10 col-xl-8">
+
+                <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                    <div class="row g-0">
+
+                        <!-- Lado ilustración / branding -->
+                        <div class="col-md-6 d-none d-md-flex align-items-center justify-content-center bg-light-psico position-relative">
+                            <div class="p-4 p-lg-5 text-center">
+                                <div class="brand-circle mb-4">
+                                    <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Psicología">
+                                        <circle cx="36" cy="36" r="34" stroke="#5bb8a0" stroke-width="4" />
+                                        <path d="M22 30c0-6 5-11 11-11s11 5 11 11-5 11-11 11H28v7" stroke="#4a90e2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                                        <circle cx="28" cy="52" r="3" fill="#5bb8a0" />
+                                    </svg>
+                                </div>
+
+                                <h2 class="fw-bold text-psico mb-3">Bienvenido/a</h2>
+                                <p class="text-muted mb-0">
+                                    Inicia sesión para acceder a tu panel.
+                                    Cuidamos tu bienestar con una experiencia clara, amable y segura.
+                                </p>
+                            </div>
+
+                            <div class="bubble-1"></div>
+                            <div class="bubble-2"></div>
+                        </div>
+
+                        <!-- Lado formulario -->
+                        <div class="col-md-6">
+                            <div class="p-4 p-lg-5">
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <div>
+                                        <span class="badge rounded-pill text-bg-success-subtle border border-success-subtle">Acceso</span>
+                                    </div>
+                                    <a class="small link-secondary" href="/" @onclick:preventDefault="false">Volver al inicio</a>
+                                </div>
+
+                                <h3 class="fw-semibold mb-1">Iniciar sesión</h3>
+                                <p class="text-muted mb-4">Ingresa tus credenciales para continuar.</p>
+
+                                @if (!string.IsNullOrWhiteSpace(error))
+                                {
+                                    <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+                                        <span class="bi bi-exclamation-triangle-fill" aria-hidden="true"></span>
+                                        <div>@error</div>
+                                    </div>
+                                }
+
+                                @if (validationErrors?.Count > 0)
+                                {
+                                    <div class="alert alert-warning" role="alert">
+                                        <ul class="mb-0">
+                                            @foreach (var e in validationErrors)
+                                            {
+                                                <li>@e</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                }
+
+                                <!-- Formulario manual SIN EditForm ni submit nativo -->
+                                <div role="form" aria-labelledby="loginTitle">
+                                    <div class="mb-3">
+                                        <label for="usuario" class="form-label">Usuario</label>
+                                        <input id="usuario"
+                                               class="form-control form-control-lg rounded-3"
+                                               autocomplete="username"
+                                               placeholder="Tu usuario"
+                                               @bind="model.Usuario"
+                                               @bind:event="oninput" />
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label for="clave" class="form-label d-flex justify-content-between">
+                                            <span>Contraseña</span>
+                                            <a class="small link-psico" href="javascript:void(0)" title="Recuperar contraseña">¿Olvidaste tu contraseña?</a>
+                                        </label>
+                                        <input id="clave" type="password"
+                                               class="form-control form-control-lg rounded-3"
+                                               autocomplete="current-password"
+                                               placeholder="••••••••"
+                                               @bind="model.Clave"
+                                               @bind:event="oninput" />
+                                    </div>
+
+                                    <div class="form-check my-3">
+                                        <input id="remember" type="checkbox" class="form-check-input" @bind="model.RememberMe" />
+                                        <label class="form-check-label" for="remember">Recordarme</label>
+                                    </div>
+
+                                    <button class="btn btn-psico w-100 btn-lg rounded-3 d-inline-flex align-items-center justify-content-center"
+                                            type="button"
+                                            disabled="@loading"
+                                            aria-busy="@loading"
+                                            @onclick="OnLoginClick">
+                                        @if (loading)
+                                        {
+                                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                            <span>Ingresando…</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Ingresar</span>
+                                        }
+                                    </button>
+
+                                    <div class="text-center mt-4">
+                                        <span class="text-muted">¿No tienes cuenta?</span>
+                                        <a class="ms-1 fw-semibold link-psico" href="/registro">Crear cuenta</a>
+                                    </div>
+                                </div>
+
+                                <hr class="my-4" />
+
+                                <div class="d-flex align-items-center gap-2 text-muted small">
+                                    <span class="bi bi-shield-lock" aria-hidden="true"></span>
+                                    <span>Tu información se mantiene protegida.</span>
+                                </div>
+
+                                <!-- Debug (quitar en prod) -->
+                                <div class="mt-3 small text-muted">
+                                    <div><strong>Debug:</strong> Usuario=<code>@model.Usuario</code>, ClaveLen=<code>@(model.Clave?.Length ?? 0)</code>, Remember=@model.RememberMe</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- row -->
+                </div> <!-- card -->
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private LoginUsuarioDTO model = new();
+    private string error;
+    private bool loading;
+    private List<string> validationErrors = new();
+
+    private async Task OnLoginClick()
+    {
+        error = null;
+        validationErrors.Clear();
+
+        // Validación manual con DataAnnotations
+        var ctx = new ValidationContext(model);
+        var results = new List<ValidationResult>();
+        bool isValid = Validator.TryValidateObject(model, ctx, results, validateAllProperties: true);
+
+        if (!isValid)
+        {
+            foreach (var r in results)
+            {
+                validationErrors.Add(r.ErrorMessage ?? "Campo inválido.");
+            }
+            return;
+        }
+
+        loading = true;
+        try
+        {
+            var res = await Auth.LoginAsync(model);
+            if (res is null)
+            {
+                error = "No se pudo contactar al servidor.";
+                return;
+            }
+
+            if (res.Error || string.IsNullOrWhiteSpace(res.Token))
+            {
+                error = string.IsNullOrWhiteSpace(res.Mensaje) ? "Usuario/contraseña incorrectos." : res.Mensaje;
+                return;
+            }
+
+            // ✅ No escribimos Session aquí. Redirigimos a /auth/signin (nueva request)
+            var token = Uri.EscapeDataString(res.Token);
+            var exp = Uri.EscapeDataString(res.Expiracion.ToString("o")); // ISO8601
+            var url = $"/auth/signin?token={token}&exp={exp}";
+            Nav.NavigateTo(url, forceLoad: true); // navega con request completa (permite escribir Session)
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}
+
+<style>
+    .bg-gradient-psico {
+        background: linear-gradient(135deg, #eef7f4 0%, #f4f8ff 100%);
+    }
+
+    .bg-light-psico {
+        background: radial-gradient(1200px 800px at 20% 20%, rgba(91,184,160,.12) 0%, transparent 60%), radial-gradient(1200px 800px at 80% 80%, rgba(74,144,226,.10) 0%, transparent 60%), #f8fbfa;
+    }
+
+    .text-psico {
+        color: #3f8e7a;
+    }
+
+    .link-psico {
+        color: #3f8e7a;
+        text-decoration: none;
+    }
+
+        .link-psico:hover {
+            color: #2f6f60;
+            text-decoration: underline;
+        }
+
+    .btn-psico {
+        background: linear-gradient(180deg, #5bb8a0 0%, #49a68f 100%);
+        border: 0;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(73,166,143,.25);
+        transition: transform .08s ease, box-shadow .2s ease;
+    }
+
+        .btn-psico:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(73,166,143,.30);
+        }
+
+        .btn-psico:disabled {
+            filter: saturate(0.7);
+            box-shadow: none;
+        }
+
+    .brand-circle {
+        width: 96px;
+        height: 96px;
+        margin: 0 auto;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(200px 200px at 70% 20%, rgba(74,144,226,.12) 0%, transparent 60%), radial-gradient(200px 200px at 30% 80%, rgba(91,184,160,.12) 0%, transparent 60%), #fff;
+        box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    .bubble-1, .bubble-2 {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .bubble-1 {
+        width: 160px;
+        height: 160px;
+        background: rgba(91,184,160,.18);
+        top: 24px;
+        left: -40px;
+        filter: blur(6px);
+    }
+
+    .bubble-2 {
+        width: 120px;
+        height: 120px;
+        background: rgba(74,144,226,.18);
+        bottom: -30px;
+        right: -30px;
+        filter: blur(6px);
+    }
+</style>

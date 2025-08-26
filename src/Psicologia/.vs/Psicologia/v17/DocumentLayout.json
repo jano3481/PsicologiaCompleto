@@ -1,0 +1,96 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A09AB006-618A-A7D2-65EE-6263BB4E006A}|Psicologia.Web\\Psicologia.Web.csproj|c:\\users\\cotacachix\\documents\\desarrollos fuera\\aspire\\psicologia\\psicologia.web\\components\\pages\\profesionales\\profesionaleslist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A09AB006-618A-A7D2-65EE-6263BB4E006A}|Psicologia.Web\\Psicologia.Web.csproj|solutionrelative:psicologia.web\\components\\pages\\profesionales\\profesionaleslist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A09AB006-618A-A7D2-65EE-6263BB4E006A}|Psicologia.Web\\Psicologia.Web.csproj|c:\\users\\cotacachix\\documents\\desarrollos fuera\\aspire\\psicologia\\psicologia.web\\components\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A09AB006-618A-A7D2-65EE-6263BB4E006A}|Psicologia.Web\\Psicologia.Web.csproj|solutionrelative:psicologia.web\\components\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A09AB006-618A-A7D2-65EE-6263BB4E006A}|Psicologia.Web\\Psicologia.Web.csproj|c:\\users\\cotacachix\\documents\\desarrollos fuera\\aspire\\psicologia\\psicologia.web\\components\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A09AB006-618A-A7D2-65EE-6263BB4E006A}|Psicologia.Web\\Psicologia.Web.csproj|solutionrelative:psicologia.web\\components\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0645D89B-3F3F-82D1-DC1E-A11AD6D21241}|Psicologia.ApiService\\Psicologia.ApiService.csproj|c:\\users\\cotacachix\\documents\\desarrollos fuera\\aspire\\psicologia\\psicologia.apiservice\\controllers\\identitycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0645D89B-3F3F-82D1-DC1E-A11AD6D21241}|Psicologia.ApiService\\Psicologia.ApiService.csproj|solutionrelative:psicologia.apiservice\\controllers\\identitycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Login.razor",
+              "DocumentMoniker": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\Psicologia.Web\\Components\\Pages\\Login.razor",
+              "RelativeDocumentMoniker": "Psicologia.Web\\Components\\Pages\\Login.razor",
+              "ToolTip": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\Psicologia.Web\\Components\\Pages\\Login.razor*",
+              "RelativeToolTip": "Psicologia.Web\\Components\\Pages\\Login.razor*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T21:17:20.949Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IdentityController.cs",
+              "DocumentMoniker": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\Psicologia.ApiService\\Controllers\\IdentityController.cs",
+              "RelativeDocumentMoniker": "Psicologia.ApiService\\Controllers\\IdentityController.cs",
+              "ToolTip": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\Psicologia.ApiService\\Controllers\\IdentityController.cs",
+              "RelativeToolTip": "Psicologia.ApiService\\Controllers\\IdentityController.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAUwGwAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-26T20:54:36.797Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Register.razor",
+              "DocumentMoniker": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\Psicologia.Web\\Components\\Pages\\Register.razor",
+              "RelativeDocumentMoniker": "Psicologia.Web\\Components\\Pages\\Register.razor",
+              "ToolTip": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\Psicologia.Web\\Components\\Pages\\Register.razor",
+              "RelativeToolTip": "Psicologia.Web\\Components\\Pages\\Register.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T20:54:36.823Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProfesionalesList.razor",
+              "DocumentMoniker": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\Psicologia.Web\\Components\\Pages\\Profesionales\\ProfesionalesList.razor",
+              "RelativeDocumentMoniker": "Psicologia.Web\\Components\\Pages\\Profesionales\\ProfesionalesList.razor",
+              "ToolTip": "C:\\Users\\COTACACHIX\\Documents\\Desarrollos Fuera\\Aspire\\Psicologia\\Psicologia.Web\\Components\\Pages\\Profesionales\\ProfesionalesList.razor*",
+              "RelativeToolTip": "Psicologia.Web\\Components\\Pages\\Profesionales\\ProfesionalesList.razor*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T20:55:24.018Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

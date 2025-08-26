@@ -1,0 +1,54 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Psicologia.AppHost", "Psicologia.AppHost\Psicologia.AppHost.csproj", "{F2F89064-9235-4D0A-A468-CC830BF01906}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Psicologia.ServiceDefaults", "Psicologia.ServiceDefaults\Psicologia.ServiceDefaults.csproj", "{E8681C0F-5F5F-878F-68C9-0E1CFDC456E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Psicologia.ApiService", "Psicologia.ApiService\Psicologia.ApiService.csproj", "{0645D89B-3F3F-82D1-DC1E-A11AD6D21241}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Psicologia.Web", "Psicologia.Web\Psicologia.Web.csproj", "{A09AB006-618A-A7D2-65EE-6263BB4E006A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Psicologia.Domain", "..\Psicologia.Domain\Psicologia.Domain.csproj", "{81F6BD27-BCA5-48ED-BC61-DEF3E906E1C4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DTOs", "DTOs\DTOs.csproj", "{28BD6045-FAD1-4D3B-94CA-1090BED59D58}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F2F89064-9235-4D0A-A468-CC830BF01906}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2F89064-9235-4D0A-A468-CC830BF01906}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2F89064-9235-4D0A-A468-CC830BF01906}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2F89064-9235-4D0A-A468-CC830BF01906}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8681C0F-5F5F-878F-68C9-0E1CFDC456E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8681C0F-5F5F-878F-68C9-0E1CFDC456E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8681C0F-5F5F-878F-68C9-0E1CFDC456E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8681C0F-5F5F-878F-68C9-0E1CFDC456E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0645D89B-3F3F-82D1-DC1E-A11AD6D21241}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0645D89B-3F3F-82D1-DC1E-A11AD6D21241}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0645D89B-3F3F-82D1-DC1E-A11AD6D21241}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0645D89B-3F3F-82D1-DC1E-A11AD6D21241}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A09AB006-618A-A7D2-65EE-6263BB4E006A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A09AB006-618A-A7D2-65EE-6263BB4E006A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A09AB006-618A-A7D2-65EE-6263BB4E006A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A09AB006-618A-A7D2-65EE-6263BB4E006A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{81F6BD27-BCA5-48ED-BC61-DEF3E906E1C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81F6BD27-BCA5-48ED-BC61-DEF3E906E1C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81F6BD27-BCA5-48ED-BC61-DEF3E906E1C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81F6BD27-BCA5-48ED-BC61-DEF3E906E1C4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{28BD6045-FAD1-4D3B-94CA-1090BED59D58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28BD6045-FAD1-4D3B-94CA-1090BED59D58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28BD6045-FAD1-4D3B-94CA-1090BED59D58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28BD6045-FAD1-4D3B-94CA-1090BED59D58}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1E0DFE58-DE30-4C15-9147-65487F39A30A}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,11 @@
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\bin\Debug\net9.0\DTOs.deps.json
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\bin\Debug\net9.0\DTOs.dll
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\bin\Debug\net9.0\DTOs.pdb
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\obj\Debug\net9.0\DTOs.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\obj\Debug\net9.0\DTOs.AssemblyInfoInputs.cache
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\obj\Debug\net9.0\DTOs.AssemblyInfo.cs
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\obj\Debug\net9.0\DTOs.csproj.CoreCompileInputs.cache
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\obj\Debug\net9.0\DTOs.dll
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\obj\Debug\net9.0\refint\DTOs.dll
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\obj\Debug\net9.0\DTOs.pdb
+C:\Users\COTACACHIX\Documents\Desarrollos Fuera\Aspire\Psicologia\DTOs\obj\Debug\net9.0\ref\DTOs.dll
